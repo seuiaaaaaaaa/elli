@@ -53,6 +53,8 @@ const messages = [
   "i miss you, elli - tin",
   "i miss you, elli - tin",
   "i miss you, elli - tin",
+  "i love you, baby",
+  "i miss you, ali",
   "You’re doing better than you think.",
   "Keep going, softly.",
   "You are enough.",
