@@ -454,6 +454,13 @@ function pumpHeart() {
 }
 
 navItems.forEach((item) => item.addEventListener("click", () => setPage(item.dataset.target)));
+document.querySelector("#flowerReplay").addEventListener("click", () => {
+  const flower = document.querySelector("#flowerIllustration");
+  flower.getAnimations({ subtree: true }).forEach((animation) => {
+    animation.currentTime = 0;
+    animation.play();
+  });
+});
 document.querySelector("#addSongTop").addEventListener("click", () => openSongDialog());
 document.querySelector("#playFeatured").addEventListener("click", () => songs[0] && playSong(songs[0].id));
 document.querySelector("#closeDialog").addEventListener("click", () => dialog.close());

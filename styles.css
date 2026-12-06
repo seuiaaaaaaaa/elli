@@ -591,6 +591,267 @@ svg {
   color: var(--baby);
 }
 
+.flower-stage {
+  display: grid;
+  justify-items: center;
+  width: min(640px, 100%);
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 42%, #673047, transparent 51%),
+    linear-gradient(150deg, #342029, #171016 78%);
+  box-shadow: var(--shadow);
+}
+
+.flower-stage h1 {
+  margin: 0;
+  color: var(--blush);
+  font: italic clamp(1.8rem, 5vw, 2.6rem) / 1 Georgia, serif;
+}
+
+.flower-illustration {
+  position: relative;
+  width: min(100%, clamp(220px, 49vh, 370px));
+  aspect-ratio: 1;
+}
+
+.flower-illustration::before {
+  position: absolute;
+  inset: 8% 4% 22%;
+  background:
+    radial-gradient(circle at 8% 59%, #e7ae74 0 1px, transparent 3px),
+    radial-gradient(circle at 18% 24%, #dda8bb 0 1px, transparent 3px),
+    radial-gradient(circle at 74% 11%, #f7bf9c 0 1px, transparent 3px),
+    radial-gradient(circle at 92% 45%, #e7ae74 0 1px, transparent 3px),
+    radial-gradient(circle at 85% 82%, #dda8bb 0 1px, transparent 3px);
+  opacity: 0.72;
+  content: "";
+}
+
+.flower-illustration::after {
+  position: absolute;
+  inset: 92% 25% 0;
+  background: radial-gradient(ellipse, rgba(12, 7, 10, 0.7), transparent 68%);
+  content: "";
+}
+
+.flower-stem {
+  position: absolute;
+  top: 44%;
+  bottom: 4%;
+  left: 50%;
+  width: 11%;
+  border-left: clamp(4px, 1vw, 7px) solid #86a582;
+  border-radius: 56% 0 0 55%;
+  filter: drop-shadow(2px 3px 2px rgba(15, 32, 22, 0.52));
+  transform-origin: left bottom;
+}
+
+.flower-leaf {
+  position: absolute;
+  top: 37%;
+  left: 9%;
+  width: 235%;
+  height: 20%;
+  border-radius: 100% 0;
+  background:
+    linear-gradient(-18deg, transparent 47%, rgba(211, 232, 178, 0.45) 50%, transparent 52%),
+    linear-gradient(158deg, #abbc8b, #547d61 58%, #395943 60%);
+  box-shadow: inset 0 1px 2px rgba(232, 247, 198, 0.35);
+  transform: rotate(-19deg);
+  transform-origin: left bottom;
+}
+
+.flower-leaf + .flower-leaf {
+  top: 62%;
+  width: 205%;
+  transform: scaleX(-1) rotate(-18deg);
+}
+
+.flower-head {
+  position: absolute;
+  top: 43%;
+  left: 55%;
+  width: 79%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.flower-ring {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 5px 10px rgba(52, 13, 27, 0.32));
+}
+
+.flower-ring-inner {
+  inset: 16%;
+  transform: rotate(22.5deg);
+}
+
+.flower-petal {
+  position: absolute;
+  inset: 0 30% 50%;
+  transform: rotate(calc(var(--petal) * 45deg));
+  transform-origin: center bottom;
+}
+
+.flower-petal::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 62% 51% 56% 49% / 53% 52% 70% 69%;
+  background:
+    radial-gradient(ellipse at 36% 23%, rgba(255, 251, 235, 0.68), transparent 46%),
+    linear-gradient(155deg, #f9c3d6, #de84a5 58%, #853752 94%);
+  box-shadow: inset 1px 1px 0 rgba(255, 237, 243, 0.45), inset -5px -5px 12px rgba(97, 20, 50, 0.25);
+  content: "";
+  transform-origin: center bottom;
+}
+
+.flower-ring-inner .flower-petal::before {
+  background:
+    radial-gradient(ellipse at 36% 23%, rgba(255, 251, 235, 0.76), transparent 46%),
+    linear-gradient(155deg, #ffe1e9, #eea1ba 57%, #b75780 94%);
+}
+
+.flower-center {
+  position: absolute;
+  inset: 43%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #a56543 0 1px, transparent 1.6px) 0 0 / 6px 6px,
+    radial-gradient(circle at 36% 30%, #fff0bf, #e7ae74 65%, #a4624d);
+  box-shadow: inset 0 0 0 2px #f3bb85, 0 0 16px rgba(255, 210, 148, 0.44);
+}
+
+.flower-bud {
+  position: absolute;
+  inset: 32% 42% 47%;
+  border-radius: 68% 35% 57% 39% / 80% 59% 40% 34%;
+  background:
+    linear-gradient(23deg, #4b715b 17%, transparent 33%),
+    linear-gradient(140deg, #ffe5e9, #e28bab 55%, #873b57);
+  box-shadow: inset 2px 2px 3px rgba(255, 247, 240, 0.42);
+  opacity: 0;
+  transform-origin: center bottom;
+}
+
+.flower-replay {
+  display: none;
+}
+
+.museum-gallery {
+  display: grid;
+  justify-items: center;
+  width: min(640px, 100%);
+  margin: 24px auto 0;
+  padding: clamp(18px, 5vw, 42px);
+  border: 1px solid #604338;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(236, 184, 111, 0.25), transparent 67%),
+    linear-gradient(155deg, #3a2927, #241a1d 78%);
+  box-shadow: var(--shadow);
+}
+
+.museum-frame {
+  width: 100%;
+  padding: clamp(8px, 2vw, 15px);
+  border: 2px solid #ad8046;
+  background: linear-gradient(145deg, #e4be7a, #79532c 27%, #c79750 48%, #845a2e 72%, #dbad66);
+  box-shadow:
+    inset 0 0 0 2px #efd397,
+    inset 0 0 0 5px rgba(64, 33, 17, 0.56),
+    0 17px 25px rgba(12, 6, 9, 0.54);
+}
+
+.museum-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: clamp(4px, 1.2vw, 9px) solid #e8d7bc;
+  box-shadow: 0 0 0 1px #54371e;
+}
+
+.museum-caption {
+  margin-top: clamp(16px, 3vw, 23px);
+  padding: 7px 17px;
+  border: 1px solid #a67845;
+  background: #ead8bb;
+  box-shadow: 0 4px 8px rgba(15, 8, 9, 0.38);
+  color: #452c22;
+  font: italic 1rem/1.35 Georgia, serif;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flower-replay {
+    display: inline-block;
+  }
+
+  .page-flower.active .flower-stem {
+    animation: flower-grow 0.95s ease-out both;
+  }
+
+  .page-flower.active .flower-bud {
+    animation: flower-bud 1.15s ease-in-out 0.78s both;
+  }
+
+  .page-flower.active .flower-petal::before {
+    animation: flower-bloom 1.4s cubic-bezier(0.23, 0.76, 0.32, 1) calc(1.45s + var(--petal) * 0.075s) both;
+  }
+
+  .page-flower.active .flower-ring-inner .flower-petal::before {
+    animation-delay: calc(1.85s + var(--petal) * 0.055s);
+  }
+
+  .page-flower.active .flower-center {
+    animation: flower-bloom 0.9s ease 2.05s both;
+  }
+}
+
+@keyframes flower-grow {
+  from {
+    opacity: 0;
+    transform: scaleY(0.04) rotate(8deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes flower-bud {
+  0% {
+    opacity: 0;
+    transform: scale(0.24) rotate(-12deg);
+  }
+
+  36%, 64% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes flower-bloom {
+  from {
+    opacity: 0;
+    transform: scale(0.22, 0.14) rotate(-23deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
 .player,
 .bottom-nav {
   position: fixed;
@@ -659,7 +920,7 @@ input[type="range"] {
 .bottom-nav {
   bottom: 16px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 8px;
 }
 
