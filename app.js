@@ -2,6 +2,7 @@ const STORAGE_KEY = "elli-playlist-v3";
 const HEART_KEY = "elli-heartbeats-v1";
 const AUDIO_DB_NAME = "elli-audio-files";
 const AUDIO_STORE = "files";
+const FLOWER_TRACK = "Lake Street Dive - Hypotheticals.mp3";
 
 const defaultArtwork = [
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop stop-color='%23ffe1ec'/%3E%3Cstop offset='.56' stop-color='%23d97999'/%3E%3Cstop offset='1' stop-color='%23651d32'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' rx='28' fill='url(%23g)'/%3E%3Cpath d='M0 208h400' stroke='%23fff7f0' stroke-width='30' opacity='.45'/%3E%3Cpath d='M143 153c-35-32-83 26-34 62l91 66 91-66c49-36 1-94-34-62-24 22-33 22-57 0-24 22-33 22-57 0Z' fill='%23fff7f0' opacity='.82'/%3E%3C/svg%3E",
@@ -31,6 +32,7 @@ const folderTracks = [
   ["the ridleys", "The Ridleys", "The Ridleys", "Running Out of Songs", "running out of songs.mp3"],
   ["the ridleys", "The Ridleys", "The Ridleys", "Someday", "Someday - The Ridleys.mp3"],
   ["the ridleys", "The Ridleys", "The Ridleys", "Aphrodite", "The Ridleys - Aphrodite.flac"],
+  ["", "Lake Street Dive", "", "Hypotheticals", FLOWER_TRACK],
 ];
 
 const starterSongs = folderTracks.map(([folder, artist, album, title, file], index) => ({
@@ -39,7 +41,7 @@ const starterSongs = folderTracks.map(([folder, artist, album, title, file], ind
   artist,
   album,
   art: defaultArtwork[index % defaultArtwork.length],
-  audio: `${folder}/${file}`,
+  audio: folder ? `${folder}/${file}` : file,
 }));
 
 const messages = [
@@ -194,6 +196,10 @@ function setPage(target) {
   pages.forEach((page) => page.classList.toggle("active", page.dataset.page === target));
   navItems.forEach((item) => item.classList.toggle("active", item.dataset.target === target));
   if (target === "search") searchInput.focus();
+  if (target === "flower") {
+    const song = songs.find((track) => track.audio === FLOWER_TRACK);
+    if (song) playSong(song.id);
+  }
 }
 
 function render() {
